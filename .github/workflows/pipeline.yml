@@ -59,6 +59,10 @@ jobs:
           curl --fail --silent http://localhost:8080/api
           echo
           curl --fail --silent --user "admin:$ADMIN_PASSWORT" http://localhost:8080/verwaltung
+      - name: Passwort ausgeben
+        env:
+          ADMIN_PASSWORT: ${{ secrets.ADMIN_PASSWORT }}
+        run: echo "Das Passwort lautet $ADMIN_PASSWORT"
 
   ausliefern:
     name: Ausliefern
